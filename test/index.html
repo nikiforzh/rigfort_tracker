@@ -1,45 +1,47 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Rigfort · Рабочее время</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Rigfort Tracker · Рабочее время</title>
 <style>
+@font-face{font-family:"Google Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(./google-sans-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Google Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(./google-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 *{box-sizing:border-box}
-:root{color-scheme:dark;--base:#101418;--panel:#191f25;--edge:#2c353d;--ink:#f2f6f7;--dim:#a1afb9;--mint:#78e1be;--gold:#ffbf78;--safe:max(env(safe-area-inset-bottom,0px),calc(var(--tg-safe-area-inset-bottom,0px) + var(--tg-content-safe-area-inset-bottom,0px)));font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--base);color:var(--ink);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+:root{color-scheme:dark;--base:#1e1e1c;--panel:#272724;--edge:#403f39;--ink:#f1eee6;--dim:#b3afa5;--accent:#e59776;--gold:#eac18a;--safe:max(env(safe-area-inset-bottom,0px),calc(var(--tg-safe-area-inset-bottom,0px) + var(--tg-content-safe-area-inset-bottom,0px)));font:15px/1.45 "Google Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--base);color:var(--ink);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
 body,h1,h2,p{margin:0}
 main{width:min(100%,1000px);margin:auto;padding:max(24px,env(safe-area-inset-top),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))) max(24px,env(safe-area-inset-right)) calc(42px + var(--safe)) max(24px,env(safe-area-inset-left))}
 main *,dialog *{min-inline-size:0}
 header,.flex,.controls,nav,nav button,.brand,.when{display:flex;align-items:center;gap:12px}
 header,.flex,.when{justify-content:space-between}
-.brand{font-size:21px;letter-spacing:-.7px;gap:9px}
+.brand{font-size:22px;letter-spacing:-.65px;font-weight:650;line-height:1.12}
 svg{display:block;width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.brand svg{color:var(--mint);width:32px;height:32px}
+
 small,.muted,#loading{font-size:14px;color:var(--dim)}
 #name{overflow-wrap:anywhere}
 h1{font-size:clamp(26px,4vw,36px);line-height:1.15;letter-spacing:-.04em}
 h2{font-size:20px;letter-spacing:-.03em}
-button,input,select{font:inherit;color:inherit;max-width:100%;border:1px solid var(--edge);background:#222a32;border-radius:12px;min-height:44px;padding:10px 15px;cursor:pointer;touch-action:manipulation}
+button,input,select{font:inherit;color:inherit;max-width:100%;border:1px solid var(--edge);background:#302f2b;border-radius:12px;min-height:44px;padding:10px 15px;cursor:pointer;touch-action:manipulation}
 button{font-weight:550}
 button:active{filter:brightness(.85)}
 button:disabled,select:disabled,input:disabled{opacity:.6;cursor:default}
-:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
-.primary{color:#102d25;background:var(--mint);border-color:transparent;font-weight:650}
-nav{margin:25px 0 32px;gap:8px;padding:4px;width:fit-content;background:var(--panel);border-radius:16px}
-nav button{background:transparent;color:var(--dim);border:none;justify-content:center;gap:8px}
-nav .active{color:var(--mint);background:#273c38}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary{color:#281c17;background:var(--accent);border-color:transparent;font-weight:650}
+nav{margin:25px 0 32px;gap:8px;padding:4px;width:fit-content;background:var(--panel);border-radius:100px;border:1px solid var(--edge)}
+nav button{border-radius:100px;background:transparent;color:var(--dim);border:none;justify-content:center;gap:8px}
+nav .active{color:var(--accent);background:#49342c}
 .title{margin:24px 0 18px}
 #month{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;width:232px;text-align:center;text-transform:capitalize;font-weight:550;background:var(--panel);border:1px solid var(--edge);border-radius:14px}
 #month button{display:grid;place-items:center;background:transparent;border:0;padding:0;color:var(--dim)}
 #actions{margin:0 0 16px}
 #filter{flex:1}
 section,dialog{background:var(--panel);border:1px solid var(--edge);border-radius:20px;padding:24px}
-.summary{background:radial-gradient(ellipse at 0 0,#223630,transparent 58%),var(--panel);padding-bottom:40px}
+.summary{background:radial-gradient(ellipse at 0 0,#3e2e27,transparent 58%),var(--panel);padding-bottom:40px}
 .stats{display:grid;grid-template-columns:2fr 1fr 1fr;align-items:center}
 .stats>div+div{border-left:1px solid #ffffff1a;padding-left:clamp(16px,4vw,56px)}
 .big{font-size:30px;font-weight:600;line-height:1.2;letter-spacing:-.045em;margin-top:3px}
-.stats>div:first-child .big{font-size:clamp(32px,5vw,46px);color:var(--mint)}
+.stats>div:first-child .big{font-size:clamp(32px,5vw,46px);color:var(--accent)}
 .stats>div:last-child .big{color:var(--gold)}
 #chart{display:flex;align-items:end;gap:1%;height:130px;margin:24px 4px 0;background:repeating-linear-gradient(to top,#ffffff12 0 1px,transparent 1px 33.33%)}
-.bar{flex:1;position:relative;background:linear-gradient(#84e6c6,#3aa68c);border-radius:5px 5px 2px 2px}
-.bar.empty{background:#46525c}
+.bar{flex:1;position:relative;background:linear-gradient(#edaa89,#cc7557);border-radius:5px 5px 2px 2px}
+.bar.empty{background:#504d46}
 .bar.open{background:var(--gold)}
 .bar span{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);font-size:12px;color:var(--dim)}
 #chart .bar:last-child span{transform:translateX(-65%)}
@@ -50,9 +52,9 @@ section,dialog{background:var(--panel);border:1px solid var(--edge);border-radiu
 .row b{font-weight:600;overflow-wrap:anywhere}
 .row small{display:block;font-weight:400}
 .row span:nth-child(2){color:var(--dim)}
-.tag{background:#203832;color:#92e0c3;font-size:13px;font-weight:500;padding:5px 11px;border-radius:10px;justify-self:end}
-.warn{background:#3c3024;color:var(--gold)}
-.edit{background:#26323e;color:#a8cdfb;border:none;display:flex;align-items:center;gap:8px;justify-content:center}
+.tag{background:#303c32;color:#b1cfad;font-size:13px;font-weight:500;padding:5px 11px;border-radius:10px;justify-self:end}
+.warn{background:#43382a;color:var(--gold)}
+.edit{background:#45332b;color:#f2ac8c;border:none;display:flex;align-items:center;gap:8px;justify-content:center}
 .edit svg{width:16px;height:16px}
 #settings{max-width:600px}
 form,label{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
@@ -66,36 +68,37 @@ input::-webkit-datetime-edit{padding:0}
 input::-webkit-calendar-picker-indicator{margin:0;padding:2px}
 #prefs{gap:0}
 #prefs .flex{color:var(--ink);font-size:16px;font-weight:600;padding-bottom:18px}
-input[type=checkbox]{appearance:none;-webkit-appearance:none;width:48px;flex:0 0 48px;min-height:28px;height:28px;padding:3px;border:0;background:#495560;border-radius:16px}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:48px;flex:0 0 48px;min-height:28px;height:28px;padding:3px;border:0;background:#55534e;border-radius:16px}
 input[type=checkbox]:before{content:"";display:block;width:22px;height:22px;background:#fff;border-radius:50%}
-input:checked{background:var(--mint)}
-input:checked:before{transform:translateX(20px);background:#16332b}
+input:checked{background:var(--accent)}
+input:checked:before{transform:translateX(20px);background:#35241d}
 .when{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:12px;padding:16px 0;border-top:1px solid var(--edge);color:var(--ink);font-size:15px}
 .when span{display:flex;align-items:center;gap:10px}
-.when svg{color:var(--mint)}
+.when svg{color:var(--accent)}
 #hint{margin:6px 0 20px;line-height:1.6}
 #prefs button{min-height:50px}
 dialog{margin:auto;width:min(420px,calc(100% - 24px));max-width:100%;max-height:90vh;max-height:90dvh;color:inherit;overflow-y:auto;overscroll-behavior:contain}
-dialog::backdrop{background:#06090cc9}
+dialog::backdrop{background:#0a0908c9}
 dialog .flex>*{flex:1}
 body:has(dialog[open]){overflow:hidden}
 #error:empty{display:none}
 #toast{position:fixed;bottom:calc(20px + var(--safe));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--base);padding:12px 18px;border-radius:14px;width:max-content;max-width:90%;z-index:5}
+.notice summary::after{content:"⌄";margin-left:2px}.notice[open] summary::after{transform:rotate(180deg)}
 .notice{color:var(--dim);font-size:13px;margin:20px 0}
 .notice summary{cursor:pointer;list-style:none;display:flex;gap:7px;align-items:center;width:fit-content}
 .notice summary::-webkit-details-marker{display:none}
 .notice svg{width:16px;height:16px}
 .notice p{max-width:540px;padding-top:8px}
-#role{max-width:52%;padding:8px 12px}
 [hidden]{display:none!important}
 @media(max-width:720px){
- main{padding:max(14px,env(safe-area-inset-top),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))) max(16px,env(safe-area-inset-right)) calc(100px + var(--safe)) max(16px,env(safe-area-inset-left))}
- nav{position:fixed;bottom:0;left:0;right:0;width:100%;margin:0;border-top:1px solid var(--edge);background:#151b21;z-index:3;border-radius:0;padding:6px max(6px,env(safe-area-inset-right)) calc(6px + var(--safe)) max(6px,env(safe-area-inset-left));gap:0}
- nav button{flex:1;flex-direction:column;gap:4px;padding:7px 0;font-size:12px;min-height:56px}
- nav .active{background:none}
- #toast{bottom:calc(80px + var(--safe))}
+ main{padding:max(14px,env(safe-area-inset-top),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))) max(16px,env(safe-area-inset-right)) calc(118px + var(--safe)) max(16px,env(safe-area-inset-left))}
+ nav{position:fixed;bottom:calc(12px + var(--safe));left:50%;transform:translateX(-50%);width:min(410px,calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));margin:0;border:1px solid #fff2;background:#302f2bf2;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 6px 28px #0006,inset 0 1px 0 #ffffff09;z-index:3;border-radius:100px;padding:5px;gap:1px}
+ nav:has(#accountant[hidden]){max-width:300px}
+ nav button{flex:1;flex-direction:column;gap:3px;padding:6px 0;font-size:12px;min-height:54px}
+ nav .active{background:#e5977626;color:#ffb693}
+ #toast{bottom:calc(96px + var(--safe))}
  .title{margin:20px 0 14px;flex-wrap:wrap}
- .notice{margin:12px 0}
+ .notice{margin:10px 0}
  small,.muted{font-size:13px}
  section,dialog{border-radius:17px;padding:16px}
  .summary{padding-bottom:37px}
@@ -127,8 +130,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:370px){
  .when span svg{display:none}
  .when{grid-template-columns:minmax(0,1fr) 122px;font-size:14px;gap:6px}
- .brand{font-size:18px;gap:5px}
- #role{padding:8px}
+ .brand{font-size:clamp(16px,5.5vw,19px)}
  nav button{font-size:11px}
  .tag{padding:5px 6px}
  .edit{gap:4px}
@@ -136,18 +138,18 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:310px){.when{grid-template-columns:minmax(0,1fr)}.row{font-size:13px}.row span:nth-child(2){font-size:12px}}
 </style>
 <main>
-<header><strong class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" stroke="none" fill="currentColor"/><path d="M8 22V15M15 22V9M22 22V13" stroke="#142922" stroke-width="4"/></svg>Rigfort</strong><select id="role" aria-label="Тестовая роль"><option value="self">Сотрудник</option><option value="team">Бухгалтер</option></select></header>
+<header><strong class="brand">Rigfort Tracker</strong></header>
 <details class="notice"><summary><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>Демоверсия · Анна Смирнова</summary>
-<p>Смены вымышленные. <span id="persistence">Изменения сохраняются только на этом устройстве.</span> Уведомления не отправляются. Чтобы изменить смену или скачать Excel, выберите роль «Бухгалтер».</p></details>
+<p>Смены вымышленные. <span id="persistence">Изменения сохраняются только на этом устройстве.</span> Уведомления не отправляются. Чтобы изменить смену или скачать Excel, откройте вкладку «Бухгалтер».</p></details>
 <nav aria-label="Разделы">
-<button class="active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Мои часы</button>
-<button hidden><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 5 0 0 1 14 0v1M16 5a3 3 0 0 1 0 6M18 15q4 1 4 5"/></svg>Команда</button>
-<button><svg viewBox="0 0 24 24"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20q2 2 4 0M12 2v1"/></svg>Напоминания</button>
+<button id="mine" class="active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Мои часы</button>
+<button id="reminders"><svg viewBox="0 0 24 24"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20q2 2 4 0M12 2v1"/></svg>Напоминания</button>
+<button id="accountant" hidden><svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 7h8M8 12h.2M12 12h.2M16 12h.2M8 16h.2M12 16h.2M16 16h.2"/></svg>Бухгалтер</button>
 </nav>
 <div class="flex title"><h1>Мои часы</h1><div id="month" aria-live="polite"><button aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><span></span><button aria-label="Следующий месяц"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
 <p id="loading">Загружаем табель…</p>
 <div id="dashboard" hidden>
-<div class="controls" id="actions" hidden><select aria-label="Сотрудник" id="filter"></select><button id="excel">↓ Excel за месяц</button><button class="primary" id="add">+ Смена</button></div>
+<div class="controls" id="actions" hidden><select aria-label="Сотрудник" id="filter"></select><button id="excel" title="Выгрузить всю команду за месяц">↓ Excel за месяц</button><button class="primary" id="add">+ Смена</button></div>
 <section class="summary"><div class="stats"><div><small>Отработано</small><div class="big"></div></div><div><small>Всего смен</small><div class="big"></div></div><div><small>На проверку</small><div class="big"></div></div></div><div id="chart" aria-label="Часы по дням"></div></section>
 <section class="shifts"><div class="flex"><h2>Смены</h2><small id="zone"></small></div><div class="list"></div></section>
 </div>
@@ -156,13 +158,13 @@ body:has(dialog[open]){overflow:hidden}
 <dialog><form id="shift"><h2>Смена</h2><label>Сотрудник<select name="uid"></select></label><label>Дата<input type="date" name="day" required></label><label>Начало<input type="time" name="start"></label><label>Окончание<input type="time" name="end"></label><p id="error" style="color:#ffb694"></p><div class="flex"><button type="button" id="cancel">Отмена</button><button class="primary">Сохранить</button></div></form></dialog>
 <div id="toast" hidden role="status"></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="./demo.js"></script><script defer src="./exceljs.min.js"></script><script>
+<script src="./demo.js?v=3"></script><script defer src="./exceljs.min.js"></script><script>
 const $=s=>document.querySelector(s), tabs=[...document.querySelectorAll('nav button')], dialog=$('dialog'), f=$('#shift').elements, p=$('#prefs').elements
 window.Telegram?.WebApp?.expand()
-$('#role').onchange=()=>{tab=$('#role').value==='team'?1:0;request()}
+
 const app=window.Telegram?.WebApp
-if(app?.isVersionAtLeast?.('6.9'))app.setHeaderColor?.('#101418')
-if(app?.isVersionAtLeast?.('7.10'))app.setBottomBarColor?.('#151b21')
+if(app?.isVersionAtLeast?.('6.9'))app.setHeaderColor?.('#1e1e1c')
+if(app?.isVersionAtLeast?.('7.10'))app.setBottomBarColor?.('#1e1e1c')
 app?.ready()
 let data,tab=0,timer,busy=false
 function toast(msg){clearTimeout(timer);$('#toast').textContent=msg;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,3500)}
@@ -186,14 +188,15 @@ const pad=n=>String(n).padStart(2,'0')
 function duration(m){return Math.floor(m/60)+' ч'+(m%60?' '+pad(m%60)+' м':'')}
 const check=r=>!r.hours||r.hours>14
 function render(){
- const team=tab===1,filter=$('#filter').value
- tabs[1].hidden=!data.admin;tabs.forEach((b,i)=>{b.classList.toggle('active',i===tab);b.setAttribute('aria-pressed',String(i===tab))})
+ const team=tab===2 && data.admin,filter=$('#filter').value
+ tabs[2].hidden=!data.admin;tabs.forEach((b,i)=>{b.classList.toggle('active',i===tab);b.setAttribute('aria-pressed',String(i===tab))})
  $('h1').textContent=tabs[tab].textContent
  if($('#name'))$('#name').textContent=(data.demo?'Демо · ':'')+data.users[data.uid]
- $('#settings').hidden=tab!==2;$('#dashboard').hidden=$('#month').hidden=tab===2;$('#actions').hidden=!team
+ $('#settings').hidden=tab!==1;$('#dashboard').hidden=$('#month').hidden=tab===1;$('#actions').hidden=!team
  $('#zone').textContent=data.timezone==='Europe/Moscow'?'Московское время':data.timezone
  $('#hint').textContent='Часовой пояс — '+(data.timezone==='Europe/Moscow'?'Москва':data.timezone)+'. Оставьте время пустым, чтобы отключить одно напоминание.'+(data.demo?' В демоверсии сообщения не отправляются.':'')
  const [y,m]=data.month.split('-').map(Number)
+ $('#excel').textContent='↓ Excel · '+new Date(y,m-1,1).toLocaleDateString('ru',{month:'long'})
  $('#month span').textContent=new Date(y,m-1,1).toLocaleDateString('ru',{month:'long',year:'numeric'}).replace(' г.','')
  const rows=data.rows.filter(r=>team?(!filter||r.uid==filter):r.uid===data.uid).sort((a,b)=>b.day.localeCompare(a.day))
  const days=Array(new Date(y,m,0).getDate()).fill(0),flags=new Set()

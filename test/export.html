@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Rigfort Tracker · Excel</title>
+<style>
+@font-face{font-family:"Google Sans";src:url(./google-sans-cyrillic.woff2);unicode-range:U+0400-045F;font-weight:400 700}
+@font-face{font-family:"Google Sans";src:url(./google-sans-latin.woff2);unicode-range:U+0000-00FF;font-weight:400 700}
+body{margin:0;background:#1e1e1c;color:#f1eee6;font:16px/1.5 "Google Sans",sans-serif}
+main{width:min(420px,90%);margin:10vh auto}h1{font-size:27px;margin-bottom:8px}p{color:#c3bfb6}
+button{background:#e59776;border:0;border-radius:22px;width:100%;font:inherit;font-weight:600;color:#281c17;padding:14px;cursor:pointer}
+</style>
+<main><strong>Rigfort Tracker</strong><h1>Табель</h1><p id="info"></p><button disabled>Скачать Excel</button><p id="status" role="status"></p></main>
+<script src="./demo.js?v=3"></script><script src="./exceljs.min.js"></script>
+<script>
+const statusLine=document.querySelector('#status'),button=document.querySelector('button')
+try{
+ const {month,rows}=parseExport(location.hash)
+ document.querySelector('h1').textContent='Табель · '+monthName(month)
+ document.querySelector('#info').textContent='Демоверсия · Смен за месяц: '+rows.length+'. В файле два листа — сводка и детализация.'
+ button.disabled=false
+ button.onclick=async()=>{
+  button.disabled=true
+  try{await downloadReport(rows,month);statusLine.textContent='Файл подготовлен. Проверьте загрузки браузера.'}
+  catch(e){statusLine.textContent=e.message}
+  finally{button.disabled=false}
+ }
+}catch(e){statusLine.textContent=e.message}
+</script></html>
