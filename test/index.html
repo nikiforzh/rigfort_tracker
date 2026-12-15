@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Табель · Рабочее время</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1e1e1c;color:#f1eee6;font:15px/1.5 system-ui;color-scheme:dark;--line:#403f39;--muted:#b3afa5;--clay:#e59776}
+header,nav,.flex,.controls{display:flex;align-items:center;gap:12px}header,.flex{justify-content:space-between}
+main{width:min(980px,92%);margin:auto;padding:26px 0 64px}strong,h1,h2,.big{font:normal 30px Georgia,serif}h1{font-size:clamp(34px,5vw,46px);margin:0}h2{font-size:24px;margin:0}svg{width:34px;color:var(--clay)}
+small,.muted,label{color:var(--muted);font-size:14px}button,input,select{font:inherit;border:1px solid var(--line);border-radius:11px;background:#292926;color:inherit;padding:10px 15px;cursor:pointer;min-width:0}button:hover{background:#393832}button:disabled{opacity:.45;cursor:default}
+.primary{background:var(--clay);color:#281c17;font-weight:600;border:0}.primary:hover{background:#ffb694}
+nav{border-bottom:1px solid var(--line);margin:24px 0 34px;gap:26px}nav button{background:none;color:var(--muted);border:0;border-bottom:2px solid transparent;border-radius:0;padding:13px 0}nav .active{color:var(--clay);border-color:currentColor}
+#month{display:flex;align-items:center;justify-content:space-between;gap:4px;width:216px;text-transform:capitalize}#month button{font-size:22px;padding:3px 13px}
+section,dialog{background:#272724;border:1px solid var(--line);border-radius:20px;padding:24px;margin:22px 0}dialog{margin:auto;width:min(410px,94%);color:inherit}dialog::backdrop{background:#0009}
+.stats{display:grid;grid-template-columns:repeat(3,1fr)}.stats div+div{border-left:1px solid var(--line);padding-left:12%}.big{font-size:clamp(23px,4vw,36px);margin-top:5px}.stats div:first-child .big{color:var(--clay)}
+#chart{display:flex;align-items:end;gap:1%;height:118px;margin:24px 0 6px;background:repeating-linear-gradient(to top,#ffffff0a 0 1px,transparent 1px 33.33%)}
+.bar{flex:1;background:#df8968;border-radius:5px 5px 2px 2px;position:relative}.bar.empty{background:#45443e}.bar.open{background:repeating-linear-gradient(130deg,#d9bc85 0 2px,#705a40 2px 5px)}
+.bar span{position:absolute;top:calc(100% + 5px);font-size:12px;color:var(--muted);left:50%;transform:translateX(-50%)}.summary{padding-bottom:42px}
+.list{margin-top:16px}.row{display:grid;grid-template-columns:1.3fr 1fr .8fr 1fr;align-items:center;border-top:1px solid var(--line);padding:16px 0;gap:8px;font-variant-numeric:tabular-nums}.row:last-child{padding-bottom:0}.row b{font-weight:500;overflow-wrap:anywhere}.row small{display:block}.tag{background:#303c32;color:#b1cfad;font-size:13px;padding:4px 10px;border-radius:20px;justify-self:end}.warn{background:#43382a;color:#eac18a}.edit{color:var(--clay);background:#45332b}
+label{display:grid;gap:6px;margin:20px 0}label input,label select{color:#f1eee6;font-size:16px;width:100%}input[type=checkbox]{width:22px;height:22px;accent-color:var(--clay)}#settings{max-width:560px}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#eee8da;color:#222;padding:12px 20px;border-radius:14px;width:max-content;max-width:90%;z-index:5}
+[hidden]{display:none!important}@media(max-width:680px){main{padding-top:16px}nav{gap:12px;flex-wrap:wrap;font-size:14px;margin:14px 0 24px}.title{flex-wrap:wrap}section{padding:16px}.stats div+div{padding-left:9%}small,.muted{font-size:12px}.row{grid-template-columns:1fr auto;font-size:14px;gap:4px}.controls{gap:6px;flex-wrap:wrap}button,select{padding:9px;font-size:14px}.controls select{max-width:100%}header small{max-width:46%;text-align:right}.stats small{font-size:11px}.big{font-size:clamp(16px,5vw,21px)}#chart{height:88px}}
+</style>
+<main>
+<header><strong class="controls"><svg viewBox="0 0 40 40" id="logo"></svg>Табель</strong><small id="name"></small></header>
+<div class="flex" style="border-top:1px solid var(--line);margin-top:18px;padding-top:16px">
+<small>Тестовая роль</small><select id="role" aria-label="Тестовая роль"><option value="self">Сотрудник</option><option value="team">Бухгалтер</option></select></div>
+<small style="display:block;margin-top:10px">Смены вымышленные. <span id="persistence">Изменения сохраняются только на этом устройстве.</span> Уведомления не отправляются.</small><nav><button class="active">Мои часы</button><button hidden>Команда</button><button>Напоминания</button></nav>
+<div class="flex title"><h1>Мои часы</h1><div id="month"><button aria-label="Предыдущий месяц">‹</button><span></span><button aria-label="Следующий месяц">›</button></div></div>
+<p id="loading">Загружаем табель…</p>
+<div id="dashboard" hidden>
+<div class="controls" id="actions" hidden style="margin-top:20px"><select aria-label="Сотрудник" id="filter"></select><button id="excel">↓ Excel за месяц</button><button class="primary" id="add">+ Смена</button></div>
+<section class="summary"><div class="stats"><div><small>Отработано</small><div class="big"></div></div><div><small>Всего смен</small><div class="big"></div></div><div><small>На проверку</small><div class="big"></div></div></div><div id="chart" aria-label="Часы по дням"></div></section>
+<section><div class="flex"><h2>Смены</h2><small id="zone"></small></div><div class="list"></div></section>
+</div>
+<section id="settings" hidden><form id="prefs"><label class="flex">Напоминания в Telegram<input type="checkbox" name="enabled"></label><label>Начало дня<input type="time" name="morning"></label><label>Конец дня<input type="time" name="evening"></label><p class="muted" id="hint"></p><button class="primary">Сохранить</button></form></section>
+</main>
+<dialog><form id="shift"><h2>Смена</h2><label>Сотрудник<select name="uid"></select></label><label>Дата<input type="date" name="day" required></label><label>Начало<input type="time" name="start"></label><label>Окончание<input type="time" name="end"></label><p id="error" style="color:#ffb694"></p><div class="flex"><button type="button" id="cancel">Отмена</button><button class="primary">Сохранить</button></div></form></dialog>
+<div id="toast" hidden role="status"></div>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="./demo.js"></script><script defer src="./exceljs.min.js"></script><script>
+const $=s=>document.querySelector(s), tabs=[...document.querySelectorAll('nav button')], dialog=$('dialog'), f=$('#shift').elements, p=$('#prefs').elements
+window.Telegram?.WebApp?.expand()
+$('#role').onchange=()=>{tab=$('#role').value==='team'?1:0;request()}
+window.Telegram?.WebApp?.ready()
+for(let i=0;i<16;i++)$('#logo').innerHTML+='<path d="M20 20 L19 '+(i%3+2)+'" stroke="currentColor" stroke-width="3.6" transform="rotate('+i*22.5+' 20 20)"/>'
+let data,tab=0,timer,busy=false
+function toast(msg){clearTimeout(timer);$('#toast').textContent=msg;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,3500)}
+async function request(action='view',body={}){
+ if(busy)return
+ busy=true
+ try{
+ const result=await demoRequest(action,body)
+ if(action==='excel')return
+ data=result;dialog.close();$('#loading').hidden=true
+ const filter=$('#filter'),old=filter.value
+ filter.replaceChildren(new Option('Все сотрудники',''));f.uid.replaceChildren()
+ for(const [id,name] of Object.entries(data.users)){filter.add(new Option(name,id));f.uid.add(new Option(name,id))}
+ filter.value=old in data.users?old:''
+ p.enabled.checked=data.enabled;p.morning.value=data.morning||'';p.evening.value=data.evening||''
+ render();if(action!=='view')toast(data.demo?'Сохранено в демоверсии':'Сохранено')
+ }catch(e){if(dialog.open)$('#error').textContent=e.message;else if(!data)$('#loading').textContent=e.message;else toast(e.message)}
+ finally{busy=false}
+}
+const pad=n=>String(n).padStart(2,'0')
+function duration(m){return Math.floor(m/60)+' ч'+(m%60?' '+pad(m%60)+' м':'')}
+const check=r=>!r.hours||r.hours>14
+function render(){
+ const team=tab===1,filter=$('#filter').value
+ tabs[1].hidden=!data.admin;tabs.forEach((b,i)=>b.classList.toggle('active',i===tab))
+ $('h1').textContent=tabs[tab].textContent
+ $('#name').textContent=(data.demo?'Тест · ':'')+data.users[data.uid]
+ $('#settings').hidden=tab!==2;$('#dashboard').hidden=$('#month').hidden=tab===2;$('#actions').hidden=!team
+ $('#zone').textContent=data.timezone
+ $('#hint').textContent='Часовой пояс — '+data.timezone+'. Оставьте время пустым, чтобы отключить одно напоминание.'+(data.demo?' В демоверсии сообщения не отправляются.':'')
+ const [y,m]=data.month.split('-').map(Number)
+ $('#month span').textContent=new Date(y,m-1,1).toLocaleDateString('ru',{month:'long',year:'numeric'}).replace(' г.','')
+ const rows=data.rows.filter(r=>team?(!filter||r.uid==filter):r.uid===data.uid).sort((a,b)=>b.day.localeCompare(a.day))
+ const days=Array(new Date(y,m,0).getDate()).fill(0),flags=new Set()
+ for(const r of rows){let i=Number(r.day.slice(-2))-1;days[i]+=Math.round(r.hours*60);if(check(r))flags.add(i)}
+ const totals=[duration(days.reduce((a,b)=>a+b,0)),rows.length,rows.filter(check).length]
+ document.querySelectorAll('.big').forEach((el,i)=>el.textContent=totals[i])
+ const chart=$('#chart');chart.replaceChildren()
+ days.forEach((v,i)=>{
+ const el=document.createElement('div');el.className='bar'+(flags.has(i)?' open':v?'':' empty');el.style.height=Math.max(flags.has(i)?16:3,v/Math.max(480,...days)*100)+'%'
+ el.title=(i+1)+' число · '+duration(v)+(flags.has(i)?' · На проверку':'')
+ if([1,5,10,15,20,25,days.length].includes(i+1))el.innerHTML='<span>'+(i+1)+'</span>'
+ chart.append(el)
+ })
+ const list=$('.list');list.replaceChildren()
+ if(!rows.length)list.textContent='За этот месяц смен пока нет.'
+ for(const r of rows){
+ const row=document.createElement('div');row.className='row'
+ const date=new Date(r.day+'T12:00').toLocaleDateString('ru',{day:'numeric',month:'short',weekday:'short'})
+ row.innerHTML='<b></b><span></span><span></span><span class="tag"></span>'
+ const [name,time,hours,status]=row.children
+ name.textContent=team?data.users[r.uid]:date
+ if(team){const sub=document.createElement('small');sub.textContent=date;name.append(sub)}
+ time.textContent=(r.start||'—')+' – '+(r.end||'—')
+ hours.textContent=r.hours===null?'—':duration(Math.round(r.hours*60))
+ status.textContent=check(r)?(r.day===data.today&&r.start&&!r.end?'В работе':'Проверить'):r.status==='edited_by_accountant'?'Исправлено':'Завершена'
+ if(check(r))status.classList.add('warn')
+ if(team){const btn=document.createElement('button');btn.className='tag edit';btn.textContent=status.textContent+' ✎';btn.onclick=()=>edit(r);status.replaceWith(btn)}
+ list.append(row)
+ }
+}
+tabs.forEach((b,i)=>b.onclick=()=>{if(data){tab=i;render()}})
+document.querySelectorAll('#month button').forEach((b,i)=>b.onclick=()=>{
+ if(!data)return
+ const d=new Date(data.month+'-01T12:00Z');d.setUTCMonth(d.getUTCMonth()+2*i-1);request('view',{month:d.toISOString().slice(0,7)})
+})
+$('#filter').onchange=render
+$('#excel').onclick=()=>request('excel')
+$('#prefs').onsubmit=e=>{e.preventDefault();if(p.enabled.checked&&!p.morning.value&&!p.evening.value)return toast('Выберите время напоминания');request('settings',{enabled:p.enabled.checked,morning:p.morning.value||null,evening:p.evening.value||null})}
+function edit(r){
+ f.uid.disabled=f.day.disabled=!!r;f.uid.value=r?.uid||$('#filter').value||data.uid
+ f.day.min=data.month+'-01';f.day.max=data.month+'-'+$('#chart').children.length
+ f.day.value=r?.day||(data.today.startsWith(data.month)?data.today:f.day.min)
+ f.start.value=r?.start||'';f.end.value=r?.end||'';$('#error').textContent='';dialog.showModal()
+}
+$('#add').onclick=()=>edit()
+$('#cancel').onclick=()=>dialog.close()
+$('#shift').onsubmit=e=>{
+ e.preventDefault()
+ if(!f.day.disabled&&data.rows.some(r=>r.day===f.day.value&&r.uid==f.uid.value)){$('#error').textContent='Смена уже есть. Откройте её в списке.';return}
+ if(!f.start.value&&!f.end.value){$('#error').textContent='Укажите начало или конец смены.';return}
+ request('shift',{uid:f.uid.value,day:f.day.value,start:f.start.value||null,end:f.end.value||null})
+}
+request()
+</script></html>
+
